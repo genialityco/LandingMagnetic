@@ -7,7 +7,7 @@ export const USE_EMULATORS = process.env.NEXT_PUBLIC_USE_EMULATORS === "true";
  * Con emuladores se usa un proyecto "demo-*": el SDK nunca puede alcanzar recursos
  * reales aunque algo se configure mal.
  */
-export const EMULATOR_PROJECT_ID = "demo-congresoacho";
+export const EMULATOR_PROJECT_ID = "demo-magnetic";
 
 export const firebaseConfig: FirebaseOptions = USE_EMULATORS
   ? {

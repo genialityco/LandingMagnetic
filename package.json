@@ -1,5 +1,5 @@
 {
-  "name": "landing-builder",
+  "name": "landing-magnetic",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,12 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "emulators": "firebase emulators:start --project demo-congresoacho --import ./.emulator-data --export-on-exit ./.emulator-data",
-    "emulators:fresh": "firebase emulators:start --project demo-congresoacho",
+    "emulators": "firebase emulators:start --project demo-magnetic --import ./.emulator-data --export-on-exit ./.emulator-data",
+    "emulators:fresh": "firebase emulators:start --project demo-magnetic",
     "emulators:users": "tsx scripts/emulator-users.ts",
     "set-role": "tsx scripts/set-role.ts",
     "test": "node scripts/vitest.mjs run tests/unit",
-    "test:firebase": "firebase emulators:exec --config firebase.test.json --only auth,firestore,storage --project demo-congresoacho-test \"node scripts/vitest.mjs run tests/rules tests/integration\"",
+    "test:firebase": "firebase emulators:exec --config firebase.test.json --only auth,firestore,storage --project demo-magnetic-test \"node scripts/vitest.mjs run tests/rules tests/integration\"",
     "test:e2e": "playwright test",
     "test:all": "npm run typecheck && npm run test && npm run test:firebase"
   },

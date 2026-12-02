@@ -10,6 +10,11 @@ export function Footer({ settings: f }: { settings: FooterSettings }) {
   const nl = f.newsletter;
   const showNewsletter = !!nl?.enabled;
   const bg = f.background;
+  const partnerLogo = f.partnerLogo?.url ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="lp-footer-logo lp-footer-partner" src={f.partnerLogo.url} alt={f.partnerLogo.alt || "Logo asociado"} loading="lazy" />
+  ) : null;
+  const simple = !!partnerLogo && !columns.length && !showNewsletter;
   const social = f.socialStyle ?? { variant: "soft", background: "#ffffff", color: "#0b1120" };
   const css = responsiveCss(".lp-footer-logo", f.logoHeight, (h) => ({ height: h }));
   return (
@@ -20,7 +25,7 @@ export function Footer({ settings: f }: { settings: FooterSettings }) {
           background: f.colors.background,
           color: f.colors.text,
           paddingTop: f.paddingY,
-          paddingBottom: Math.round(parseInt(f.paddingY) / 2) || 32,
+          paddingBottom: simple ? f.paddingY : Math.round(parseInt(f.paddingY) / 2) || 32,
           ["--lp-footer-cols"]: Math.max(1, columns.length),
           ["--lp-footer-extra"]: showNewsletter ? "minmax(0, 1.2fr)" : "",
         } as CSSProperties
@@ -36,7 +41,7 @@ export function Footer({ settings: f }: { settings: FooterSettings }) {
       {bg?.image?.url && bg.overlayColor ? (
         <div className="lp-overlay" aria-hidden style={{ background: bg.overlayColor, opacity: Math.max(0, Math.min(1, Number(bg.overlayOpacity ?? 0.85))) }} />
       ) : null}
-      <div className={`lp-footer-inner${showNewsletter ? " has-newsletter" : ""}`} style={{ maxWidth: f.maxWidth }}>
+      <div className={`lp-footer-inner${showNewsletter ? " has-newsletter" : ""}${simple ? " has-partner" : ""}`} style={{ maxWidth: f.maxWidth }}>
         <div className="lp-footer-brand">
           {f.logo?.url ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -57,7 +62,9 @@ export function Footer({ settings: f }: { settings: FooterSettings }) {
               ))}
             </div>
           ) : null}
+          {simple ? null : partnerLogo}
         </div>
+        {simple ? partnerLogo : null}
         {columns.map((c) => (
           <nav key={c.id} aria-label={c.title || "Enlaces"}>
             {c.title ? <h3 style={{ color: f.colors.link }}>{c.title}</h3> : null}

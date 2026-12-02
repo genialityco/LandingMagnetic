@@ -4,10 +4,11 @@ import { cssValue, declsToString, responsiveCss, rule } from "./css";
 const HEADINGS = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
 
 /** Fuentes del sistema que no se descargan de Google Fonts. */
-const SYSTEM_FONTS = new Set(["system-ui", "serif", "sans-serif", "monospace", "Georgia", "Arial", "Helvetica"]);
+const SYSTEM_FONTS = new Set(["system-ui", "serif", "sans-serif", "monospace", "Georgia", "Arial", "Helvetica", "Helvetica Neue"]);
 
 export function fontStack(name: string) {
   const safe = cssValue(name)?.replace(/["']/g, "") ?? "system-ui";
+  if (safe === "Helvetica Neue") return '"Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif';
   return SYSTEM_FONTS.has(safe) ? `${safe}, system-ui, sans-serif` : `"${safe}", system-ui, sans-serif`;
 }
 

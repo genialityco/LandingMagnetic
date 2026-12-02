@@ -1,4 +1,4 @@
-# Landing Congreso ACHO
+# Landing Magnetic
 
 ## Build, test, and lint
 
@@ -23,10 +23,10 @@ npx vitest run tests/unit/serialization.test.ts -t "fragmenta por bytes UTF-8"
 Rules and integration tests require the Firebase emulators. To target one of those files, use the same emulator wrapper as the package script:
 
 ```bash
-firebase emulators:exec --only auth,firestore,storage --project demo-congresoacho "vitest run tests/rules/firestore.rules.test.ts -t \"lectura pública\""
+firebase emulators:exec --only auth,firestore,storage --project demo-magnetic "vitest run tests/rules/firestore.rules.test.ts -t \"lectura pública\""
 ```
 
-To run one Playwright test, use `npx playwright test e2e/01-explore.spec.ts -g "login, demo"`.
+To run one Playwright test, use `npx playwright test e2e/01-explore.spec.ts -g "publica Bingos Especiales"`.
 
 ## Architecture
 

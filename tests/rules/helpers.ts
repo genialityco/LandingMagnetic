@@ -4,7 +4,7 @@ import type { Firestore } from "firebase/firestore";
 import type { FirebaseStorage } from "firebase/storage";
 
 // Proyecto propio para pruebas: nunca toca los datos del emulador de desarrollo.
-export const PROJECT_ID = process.env.TEST_PROJECT_ID ?? "demo-congresoacho-test";
+export const PROJECT_ID = process.env.TEST_PROJECT_ID ?? "demo-magnetic-test";
 
 function hostPort(envVar: string, fallback: number) {
   const [host, port] = (process.env[envVar] ?? `127.0.0.1:${fallback}`).split(":");

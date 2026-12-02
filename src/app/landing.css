@@ -144,49 +144,6 @@
 .lp-form input, .lp-form textarea, .lp-form select { font: inherit; padding: 12px 14px; border-radius: calc(var(--lp-radius) * .6); border: 1px solid var(--lp-color-border); background: var(--lp-color-bg); color: var(--lp-color-text); width: 100%; }
 .lp-form input:focus, .lp-form textarea:focus, .lp-form select:focus { outline: 2px solid var(--lp-color-accent); outline-offset: 1px; }
 .lp-form-status { padding: 12px 14px; border-radius: 8px; background: color-mix(in srgb, var(--lp-color-accent) 12%, transparent); }
-/* Inscripción al evento: imagen a la izquierda, formulario a la derecha; apilado en mobile. */
-.lp-registration { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); width: 100%; background: var(--lp-reg-card, #fff); border-radius: 22px; box-shadow: 0 10px 30px rgba(15, 23, 42, .12); }
-.lp-registration-media { min-width: 0; position: relative; overflow: hidden; border-radius: 22px; display: grid; place-items: center; }
-.lp-registration-media img, .lp-registration-media .lp-img-empty { position: relative; width: 100%; height: 100%; object-fit: contain; }
-.lp-registration-media img.lp-registration-media-fill { position: absolute; inset: 0; object-fit: cover; filter: blur(24px) brightness(.85); transform: scale(1.15); }
-.lp-registration-body { display: flex; flex-direction: column; gap: 10px; padding: 40px 36px; min-width: 0; align-self: center; }
-.lp-registration-title { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 700; line-height: 1.15; color: var(--lp-reg-title, #111827); }
-.lp-registration-text { color: var(--lp-reg-text, #111827); font-weight: 500; }
-.lp-registration-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 16px; margin-top: 18px; position: relative; }
-.lp-registration-form .is-wide { grid-column: 1 / -1; }
-.lp-registration-form label { display: flex; flex-direction: column; gap: 8px; font-size: .85em; font-weight: 700; color: var(--lp-reg-label, #111827); }
-.lp-registration-form :is(input, select) { font: inherit; font-weight: 400; font-size: .95rem; width: 100%; border: 0; border-radius: 6px; padding: 11px 14px; background: var(--lp-reg-input, #f3f4f6); color: #111827; }
-.lp-registration-form select:invalid { color: #9ca3af; }
-.lp-registration-form option { color: #111827; }
-.lp-registration-form input::placeholder { color: #9ca3af; }
-.lp-registration-form :is(input, select):focus { outline: 2px solid var(--lp-reg-btn, #b5c536); outline-offset: 1px; }
-.lp-registration-form button { font: inherit; font-weight: 700; text-transform: uppercase; border: 0; border-radius: 6px; padding: 12px 18px; margin-top: 8px; cursor: pointer; background: var(--lp-reg-btn, #b5c536); color: var(--lp-reg-btn-text, #111827); transition: filter .2s; }
-.lp-registration-form button:hover { filter: brightness(.95); }
-.lp-registration-form button:disabled { opacity: .7; cursor: wait; }
-.lp-registration-note { margin: -6px 0 0; color: var(--lp-reg-label, #111827); font-size: .85em; font-weight: 500; opacity: .8; }
-.lp-registration-form select:disabled { opacity: .6; cursor: not-allowed; }
-.lp-registration-form input[aria-invalid] { outline: 2px solid #b91c1c; outline-offset: 1px; }
-.lp-registration-error { margin: 0; color: #b91c1c; font-size: .9em; font-weight: 600; }
-.lp-registration-status { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 22px 24px; border-radius: 12px; color: #111827; background: color-mix(in srgb, var(--lp-reg-btn, #b5c536) 22%, transparent); border-left: 5px solid var(--lp-reg-btn, #b5c536); }
-.lp-registration-status p { margin: 0; line-height: 1.45; }
-.lp-registration-status-title { font-weight: 700; font-size: 1.25em; }
-.lp-registration-status dl { display: grid; gap: 4px; margin: 4px 0 0; font-size: .92em; }
-.lp-registration-status dl div { display: flex; gap: 8px; flex-wrap: wrap; }
-.lp-registration-status dt { font-weight: 700; }
-.lp-registration-status dt::after { content: ":"; }
-.lp-registration-status dd { margin: 0; overflow-wrap: anywhere; }
-.lp-registration-pay { align-self: flex-start; font-weight: 700; text-transform: uppercase; text-decoration: none; border-radius: 6px; padding: 12px 18px; background: var(--lp-reg-btn, #b5c536); color: var(--lp-reg-btn-text, #111827); transition: filter .2s; }
-.lp-registration-pay:hover { filter: brightness(.95); }
-.lp-registration-status button {align-self: flex-start; font: inherit; font-size: .88em; font-weight: 600; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
-/* Tras inscribirse, el título «¡Inscríbete ahora!» y su texto ya no aplican. */
-.lp-registration-body:has(.lp-registration-status) :is(.lp-registration-title, .lp-registration-text) { display: none; }
-@media (max-width: 767px) {
-  .lp-registration { grid-template-columns: 1fr; }
-  .lp-registration-media img, .lp-registration-media .lp-img-empty { height: auto; }
-  .lp-registration-media img.lp-registration-media-fill { display: none; }
-  .lp-registration-body { padding: 28px 20px 32px; }
-  .lp-registration-form { grid-template-columns: minmax(0, 1fr); }
-}
 .lp-cta { position: relative; overflow: hidden; border-radius: var(--lp-radius); padding: 72px 32px; color: #fff; display: flex; }
 .lp-cta-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 760px; }
 .lp-cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -234,6 +191,7 @@
 .lp-nav-links a { text-decoration: none; color: inherit; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; }
 .lp-nav-links a:hover { color: var(--lp-nav-hover); }
 .lp-nav-links > li > a.is-active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.lp-nav :is(.lp-nav-links, .lp-nav-mobile) a.is-active { color: var(--lp-nav-active, inherit); }
 .lp-nav-sub { position: absolute; top: 100%; left: -12px; min-width: 200px; list-style: none; margin: 0; padding: 8px; border-radius: 10px; background: #fff; color: #111827; box-shadow: 0 12px 30px rgba(0,0,0,.14); opacity: 0; visibility: hidden; translate: 0 6px; transition: all .15s ease; }
 .lp-nav-sub a { display: block; padding: 8px 10px; border-radius: 6px; }
 .lp-nav-sub a:hover { background: #f3f4f6; }
@@ -263,6 +221,9 @@
 .lp-footer-inner { margin: 0 auto; display: grid; grid-template-columns: 1.4fr repeat(var(--lp-footer-cols, 3), minmax(0, 1fr)) var(--lp-footer-extra, ); gap: 40px; align-items: start; }
 .lp-footer-brand { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
 .lp-footer-logo { height: 40px; width: auto; max-width: 100%; }
+.lp-footer-inner.has-partner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 30px; }
+.lp-footer-inner.has-partner .lp-footer-brand { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; }
+.lp-footer-partner { object-fit: contain; }
 .lp-footer-social.is-circle a { width: 36px; height: 36px; }
 .lp-footer-legal { display: flex; gap: 12px 72px; flex-wrap: wrap; text-transform: uppercase; }
 .lp-newsletter { border: 2px solid rgba(255,255,255,.85); border-radius: 22px; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; text-align: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }

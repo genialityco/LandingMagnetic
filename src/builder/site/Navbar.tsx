@@ -50,6 +50,7 @@ export function Navbar({ settings: n, styleMode, editing }: { settings: NavbarSe
     fontWeight: n.fontWeight,
     ["--lp-nav-font"]: `var(--lp-font-${n.fontFamily})`,
     ["--lp-nav-hover"]: n.colors.hover,
+    ["--lp-nav-active"]: n.colors.active || undefined,
     ["--lp-nav-transparent-text"]: n.colors.transparentText,
     ...(editing && transparent && n.sticky ? { position: "absolute" } : {}),
   } as CSSProperties;
@@ -77,7 +78,12 @@ export function Navbar({ settings: n, styleMode, editing }: { settings: NavbarSe
       <ul>
         {links.map((l) => (
           <li key={l.id}>
-            <a {...linkProps(l.href, l.newTab)} onClick={close}>
+            <a
+              {...linkProps(l.href, l.newTab)}
+              className={isActive(l) ? "is-active" : undefined}
+              aria-current={isActive(l) ? "page" : undefined}
+              onClick={close}
+            >
               {l.label}
             </a>
             {l.children?.length ? (
@@ -176,7 +182,7 @@ export function Navbar({ settings: n, styleMode, editing }: { settings: NavbarSe
             </li>
           ))}
         </ul>
-        <div className="lp-nav-actions">
+        {n.buttons?.length ? <div className="lp-nav-actions">
           {(n.buttons ?? []).map((b) => (
             <a
               key={b.id}
@@ -187,7 +193,7 @@ export function Navbar({ settings: n, styleMode, editing }: { settings: NavbarSe
               {b.label}
             </a>
           ))}
-        </div>
+        </div> : null}
         <button
           type="button"
           className="lp-nav-toggle"

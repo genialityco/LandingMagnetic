@@ -111,6 +111,6 @@ describe("page-data", () => {
 
 describe("slugify", () => {
   it("normaliza acentos y símbolos", () => {
-    expect(slugify("  Congreso ACHO 2027: ¡Inscripción!  ")).toBe("congreso-acho-2027-inscripcion");
+    expect(slugify("  Magnetic: ¡Bingos Especiales!  ")).toBe("magnetic-bingos-especiales");
   });
 });

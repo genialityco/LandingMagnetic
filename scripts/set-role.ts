@@ -18,9 +18,10 @@ async function main() {
     console.error("Uso: tsx scripts/set-role.ts <email> <admin|editor|viewer>");
     process.exit(1);
   }
-  const projectId = process.env.FIREBASE_PROJECT_ID ?? "congresoacho";
   const emulator = !!process.env.FIREBASE_AUTH_EMULATOR_HOST;
-  initializeApp(emulator ? { projectId: "demo-congresoacho" } : { credential: applicationDefault(), projectId });
+  const projectId = emulator ? "demo-magnetic" : process.env.FIREBASE_PROJECT_ID;
+  if (!projectId) throw new Error("Define FIREBASE_PROJECT_ID para asignar roles en un proyecto real.");
+  initializeApp(emulator ? { projectId } : { credential: applicationDefault(), projectId });
   console.log(emulator ? "→ Emulador" : `→ PRODUCCIÓN (${projectId})`);
   const user = await getAuth().getUserByEmail(email);
   await getAuth().setCustomUserClaims(user.uid, { ...(user.customClaims ?? {}), role });

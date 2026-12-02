@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { BadgeCheck, Blocks, ClipboardList, Mail, FileText, Image as ImageIcon, LayoutTemplate, Loader2, LogOut, Menu as MenuIcon, Palette, PanelLeft, PanelBottom, Settings2, ShieldCheck, Users } from "lucide-react";
+import { Blocks, Mail, FileText, Image as ImageIcon, LayoutTemplate, Loader2, LogOut, Menu as MenuIcon, Palette, PanelLeft, PanelBottom, Settings2, ShieldCheck, Users } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import { USE_EMULATORS } from "@/lib/firebase/config";
@@ -16,8 +16,6 @@ const NAV = [
   { href: "/admin/media", label: "Multimedia", icon: ImageIcon },
   { href: "/admin/templates", label: "Plantillas", icon: LayoutTemplate },
   { href: "/admin/blocks", label: "Bloques guardados", icon: Blocks },
-  { href: "/admin/inscritos", label: "Inscritos", icon: ClipboardList },
-  { href: "/admin/miembros", label: "Miembros ACHO", icon: BadgeCheck },
   { href: "/admin/suscritos", label: "Suscritos", icon: Mail },
   { section: "Ajustes globales" },
   { href: "/admin/settings/theme", label: "Tema y estilos", icon: Palette },
@@ -77,7 +75,7 @@ function Sidebar() {
         </div>
         <div className="leading-tight">
           <div className="text-sm font-semibold">Landing Builder</div>
-          <div className="text-xs text-muted-foreground">Congreso ACHO</div>
+          <div className="text-xs text-muted-foreground">Magnetic by Geniality</div>
         </div>
       </div>
       <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 text-sm">

@@ -328,6 +328,7 @@ function NavbarForm({ v, set }: { v: NavbarSettings; set: (v: NavbarSettings) =>
         <FormRow label="Fondo"><ColorInput value={v.colors.background} onChange={(x) => set({ ...v, colors: { ...v.colors, background: x } })} /></FormRow>
         <FormRow label="Texto"><ColorInput value={v.colors.text} onChange={(x) => set({ ...v, colors: { ...v.colors, text: x } })} /></FormRow>
         <FormRow label="Hover"><ColorInput value={v.colors.hover} onChange={(x) => set({ ...v, colors: { ...v.colors, hover: x } })} /></FormRow>
+        <FormRow label="Enlace activo"><ColorInput value={v.colors.active ?? ""} onChange={(active) => set({ ...v, colors: { ...v.colors, active } })} /></FormRow>
         <FormRow label="Texto (transparente)"><ColorInput value={v.colors.transparentText} onChange={(x) => set({ ...v, colors: { ...v.colors, transparentText: x } })} /></FormRow>
         <FormRow label="Fuente">
           <NativeSelect value={v.fontFamily} onChange={(e) => set({ ...v, fontFamily: e.target.value as "primary" })}>
@@ -404,6 +405,7 @@ function FooterForm({ v, set }: { v: FooterSettings; set: (v: FooterSettings) =>
       </Group>
       <Group title="Marca">
         <FormRow label="Logo"><MediaField value={v.logo} onChange={(logo) => set({ ...v, logo })} /></FormRow>
+        <FormRow label="Logo asociado"><MediaField value={v.partnerLogo ?? null} onChange={(partnerLogo) => set({ ...v, partnerLogo })} /></FormRow>
         <div className="space-y-3">
           <ResponsiveInputs label="Alto del logo" value={v.logoHeight} onChange={(logoHeight) => set({ ...v, logoHeight })} />
           <FormRow label="Descripción"><Textarea rows={4} value={v.about} onChange={(e) => set({ ...v, about: e.target.value })} /></FormRow>

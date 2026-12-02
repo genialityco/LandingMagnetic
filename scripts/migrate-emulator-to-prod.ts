@@ -4,7 +4,8 @@
  *   1) Exportar (con los emuladores encendidos):
  *        npx tsx scripts/migrate-emulator-to-prod.ts export
  *   2) Importar a producción (credencial de servicio local, nunca en el repo):
- *        GOOGLE_APPLICATION_CREDENTIALS=./congresoacho.json \
+ *        FIREBASE_PROJECT_ID=<id-del-proyecto> FIREBASE_STORAGE_BUCKET=<bucket-del-proyecto> \
+ *        GOOGLE_APPLICATION_CREDENTIALS=./service-account.json \
  *        npx tsx scripts/migrate-emulator-to-prod.ts import <email-admin-produccion>
  *
  * - No copia `users` ni `formSubmissions`.
@@ -20,10 +21,8 @@ import { getFirestore, Timestamp, type DocumentReference } from "firebase-admin/
 import { getStorage } from "firebase-admin/storage";
 
 const DIR = ".migration";
-const EMU_PROJECT = "demo-congresoacho";
+const EMU_PROJECT = "demo-magnetic";
 const EMU_BUCKET = `${EMU_PROJECT}.appspot.com`;
-const PROD_PROJECT = process.env.FIREBASE_PROJECT_ID ?? "congresoacho";
-const PROD_BUCKET = process.env.FIREBASE_STORAGE_BUCKET ?? "congresoacho.firebasestorage.app";
 const SKIP = new Set(["users", "formSubmissions"]);
 
 type DocDump = { path: string; data: unknown };
@@ -99,6 +98,9 @@ async function importToProd(adminEmail: string) {
     if (process.env[k]) throw new Error(`${k} está definido: abortado para no confundir destino.`);
   }
   if (!adminEmail) throw new Error("Indica el correo del admin de producción.");
+  const PROD_PROJECT = process.env.FIREBASE_PROJECT_ID;
+  const PROD_BUCKET = process.env.FIREBASE_STORAGE_BUCKET;
+  if (!PROD_PROJECT || !PROD_BUCKET) throw new Error("Define FIREBASE_PROJECT_ID y FIREBASE_STORAGE_BUCKET para importar.");
   initializeApp({ credential: applicationDefault(), projectId: PROD_PROJECT, storageBucket: PROD_BUCKET });
   const db = getFirestore();
   const bucket = getStorage().bucket(PROD_BUCKET);

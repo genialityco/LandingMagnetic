@@ -48,7 +48,7 @@ export default function PagesDashboard() {
     const ok = await confirm({
       title: "Inicializar datos de demostración",
       description:
-        "Se crearán (solo si no existen) imágenes y video de ejemplo en Storage, ajustes globales, plantillas y la página «demo», que se publicará. No sobrescribe información existente.",
+        "Se subirán las imágenes de Magnetic a Storage, se crearán los ajustes y plantillas que falten y se publicará «Bingos Especiales» en /bingos-especiales.",
       confirmLabel: "Inicializar",
     });
     if (!ok) return;
@@ -56,8 +56,12 @@ export default function PagesDashboard() {
     try {
       const { runDemoSeed } = await import("@/lib/seed/demo");
       const report = await runDemoSeed(db, storage, actor, (msg) => setSeeding(msg));
-      if (report.publishedSlug) await import("@/components/admin/publish").then((m) => m.revalidatePaths(getIdToken, [report.publishedSlug, ""]));
+      if (report.publishedSlug) {
+        const { publishSettingsAndRevalidate } = await import("@/components/admin/settings/publish-settings");
+        if (!(await publishSettingsAndRevalidate(getIdToken))) report.warnings.push("La caché pública se actualizará al expirar.");
+      }
       toast.success("Datos de demostración listos", { description: `${report.created.length} creados, ${report.skipped.length} ya existían.` });
+      if (report.warnings.length) toast.warning(report.warnings.join(" "));
       await refresh();
     } catch (e) {
       toast.error(errorMessage(e));

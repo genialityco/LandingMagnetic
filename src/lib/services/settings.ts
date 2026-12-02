@@ -1,4 +1,4 @@
-import { collection, doc, getDocFromServer, getDocsFromServer, serverTimestamp, setDoc, type Firestore } from "firebase/firestore";
+import { collection, doc, getDocFromServer, getDocsFromServer, runTransaction, serverTimestamp, setDoc, type Firestore } from "firebase/firestore";
 import {
   SETTINGS_KEYS,
   withDefaults,
@@ -25,15 +25,35 @@ export async function loadSettings(db: Firestore, source: SettingsSource): Promi
   return { settings, exists };
 }
 
-export async function saveSettingsDraft<K extends SettingsKey>(
+/** Inicializa juntos el borrador y su copia pública con referencias ya subidas a Storage. */
+export async function initializeSettings<K extends SettingsKey>(
   db: Firestore, actor: Actor, key: K, value: GlobalSettings[K],
-) {
-  await setDoc(doc(db, "globalSettingsDrafts", key), {
+): Promise<boolean> {
+  const draft = doc(db, "globalSettingsDrafts", key);
+  const published = doc(db, "globalSettings", key);
+  return runTransaction(db, async (tx) => {
+    const [draftSnap, publishedSnap] = await Promise.all([tx.get(draft), tx.get(published)]);
+    if (draftSnap.exists() || publishedSnap.exists()) return false;
+    const data = settingsWrite(actor, value);
+    tx.set(draft, data);
+    tx.set(published, data);
+    return true;
+  });
+}
+
+function settingsWrite(actor: Actor, value: GlobalSettings[SettingsKey]) {
+  return {
     value: clean(value),
     mediaRefs: collectMediaIds(value),
     updatedAt: serverTimestamp(),
     updatedBy: actor.uid,
-  });
+  };
+}
+
+export async function saveSettingsDraft<K extends SettingsKey>(
+  db: Firestore, actor: Actor, key: K, value: GlobalSettings[K],
+) {
+  await setDoc(doc(db, "globalSettingsDrafts", key), settingsWrite(actor, value));
 }
 
 /** Copia el borrador de un ajuste global a la versión pública, refrescando URLs multimedia. */

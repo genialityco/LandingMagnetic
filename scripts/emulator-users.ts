@@ -18,7 +18,7 @@ const USERS = [
 ] as const;
 
 async function main() {
-  initializeApp({ projectId: "demo-congresoacho" });
+  initializeApp({ projectId: "demo-magnetic" });
   const auth = getAuth();
   const db = getFirestore();
   for (const u of USERS) {

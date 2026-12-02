@@ -15,7 +15,6 @@ import { RenderNode } from "../render/PageRenderer";
 import { LandingShell, type PageLayoutOverrides } from "../site/LandingShell";
 import type { Appearance, Background, ResponsiveBox, VideoSource } from "../styles/types";
 import { useEditorContext } from "./context";
-import { REGISTRATION_DEFAULTS } from "../blocks/client/Registration";
 import { ResponsiveField, type ResponsiveGroup } from "./fields/ResponsiveField";
 import { TextStyleField } from "./fields/TextStyleField";
 import { AppearanceField, BackgroundField, ButtonColorsField, ContentPositionField, VideoSourceField, type AppearanceGroup } from "./fields/StyleFields";
@@ -188,7 +187,7 @@ export const puckConfig: Config = {
     contenido: { title: "Contenido", components: ["Heading", "Subtitle", "Paragraph", "RichText", "Image", "Video", "Button", "Icon", "List", "Link"] },
     avanzados: {
       title: "Avanzados",
-      components: ["HeroImage", "HeroVideo", "Carousel", "Gallery", "Cards", "Testimonials", "Stats", "Form", "Registration", "CTA", "FAQ", "PromoBanner", "Countdown", "OverlayContainer", "OverlayLayer", "SharedBlock"],
+      components: ["HeroImage", "HeroVideo", "Carousel", "Gallery", "Cards", "Testimonials", "Stats", "Form", "CTA", "FAQ", "PromoBanner", "Countdown", "OverlayContainer", "OverlayLayer", "SharedBlock"],
     },
   },
   root: {
@@ -626,48 +625,6 @@ export const puckConfig: Config = {
         successMessage: "¡Gracias! Te contactaremos pronto.",
         buttonVariant: "primary",
         layout: { desktop: { maxWidth: "560px" } },
-        appearance: {},
-      },
-    }),
-    Registration: block("Registration", {
-      fields: {
-        image: mediaField("Imagen (izquierda)"),
-        imageAlt: text("Texto alternativo de la imagen"),
-        title: text("Título", true),
-        text: textarea("Texto", true),
-        selectPlaceholder: text("Texto inicial de las listas"),
-        submitLabel: text("Texto del botón"),
-        successMessage: text("Mensaje al inscribirse"),
-        alreadyRegisteredMessage: text("Error: documento ya inscrito"),
-        memberFoundMessage: text("Mensaje al encontrar al miembro ACHO"),
-        memberDebtMessage: text("Error: miembro que no está a paz y salvo"),
-        memberMismatchMessage: text("Error: documento no coincide con la categoría"),
-        membersFullMessage: text("Aviso: cupos de Miembros ACHO agotados"),
-        duplicateMessage: text("Mensaje si Firebase rechaza la inscripción"),
-        colors: {
-          type: "object",
-          label: "Colores (vacío = predeterminado)",
-          objectFields: {
-            card: colorText("Fondo de la tarjeta"),
-            title: colorText("Título"),
-            text: colorText("Texto"),
-            label: colorText("Etiquetas"),
-            input: colorText("Fondo de los campos"),
-            button: colorText("Botón"),
-            buttonText: colorText("Texto del botón"),
-          },
-        },
-        layout: layoutField(["size", "spacing", "align", "visibility"]),
-        appearance: appearanceField(["animation", "advanced"]),
-      },
-      defaultProps: {
-        image: null,
-        imageAlt: "V Congreso y IV Cumbre Iberoamericana de Hematología 2027",
-        title: "¡Inscríbete Ahora!",
-        text: "Completa tus datos para asegurar tu cupo.",
-        ...REGISTRATION_DEFAULTS,
-        colors: {},
-        layout: { desktop: { maxWidth: "1100px", align: "center" } },
         appearance: {},
       },
     }),

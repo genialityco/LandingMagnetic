@@ -92,7 +92,7 @@ export type NavbarSettings = {
   logoHeight: ResponsiveValue<string>;
   links: NavLink[];
   buttons: NavButton[];
-  colors: { background: string; text: string; hover: string; transparentText: string };
+  colors: { background: string; text: string; hover: string; transparentText: string; active?: string };
   fontFamily: "primary" | "secondary";
   fontSize: string;
   fontWeight: number;
@@ -128,6 +128,7 @@ export type FooterColumn = {
 export type FooterSettings = {
   enabled: boolean;
   logo: MediaRef | null;
+  partnerLogo?: MediaRef | null;
   about: string;
   columns: FooterColumn[];
   social: { id: string; network: string; url: string }[];
@@ -265,6 +266,7 @@ export const EMPTY_SETTINGS: GlobalSettings = {
   footer: {
     enabled: false,
     logo: null,
+    partnerLogo: null,
     about: "",
     columns: [],
     social: [],
